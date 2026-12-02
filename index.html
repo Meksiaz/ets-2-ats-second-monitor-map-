@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nawigacja ETS2 / ATS na drugim ekranie</title>
+<meta name="theme-color" content="#1c2530">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="landing">
+<header class="hero">
+  <div class="wrap">
+    <h1>Nawigacja z Euro Truck Simulatora 2 i American Truck Simulatora na drugim monitorze</h1>
+    <p class="lead">Pozycja ciężarówki, prędkość, limit, dystans i czas do celu. Na tablecie, telefonie albo drugim ekranie komputera.</p>
+    <div class="actions">
+      <button id="installBtn" class="btn primary" type="button">Zainstaluj aplikację</button>
+      <a class="btn" href="app.html">Otwórz bez instalacji</a>
+    </div>
+    <p id="installHint" class="hint" role="status"></p>
+  </div>
+  <div class="lane" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Zanim zaczniesz: serwer telemetrii</h2>
+    <p>Aplikacja pobiera dane z gry przez darmowy serwer telemetrii. Jest potrzebny raz, działa dla obu gier.</p>
+    <p><a class="btn" href="https://github.com/Funbit/ets2-telemetry-server/releases" target="_blank" rel="noopener">Pobierz serwer telemetrii</a></p>
+  </section>
+
+  <section>
+    <h2>Uruchomienie</h2>
+    <ol class="steps">
+      <li><strong>Zainstaluj serwer telemetrii</strong> i uruchom go. Przy instalacji zgódź się na wtyczkę do ETS2 i ATS.</li>
+      <li><strong>Włącz grę.</strong> Na pasku serwera powinien pojawić się status połączenia.</li>
+      <li><strong>Otwórz tę aplikację</strong> na drugim monitorze i naciśnij F11, żeby wejść w pełny ekran.</li>
+      <li><strong>Tablet lub telefon:</strong> w ustawieniach aplikacji wpisz adres komputera, np. <code>http://192.168.0.15:25555</code>.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Dobrze wiedzieć</h2>
+    <p>Mapa kafelkowa jest opcjonalna, bo każda mapa ma własną kalibrację. Bez niej zobaczysz znacznik ciężarówki i ślad trasy. Jak podłączyć kafelki, opisuje plik <code>config.js</code>.</p>
+  </section>
+</main>
+<footer class="wrap foot">Projekt nieoficjalny, niezwiązany z SCS Software.</footer>
+<script src="install.js"></script>
+</body>
+</html>

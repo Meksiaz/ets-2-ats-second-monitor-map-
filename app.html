@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nawigacja ETS2 / ATS</title>
+<meta name="theme-color" content="#1c2530">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="appview">
+<div id="map"></div>
+
+<aside class="panel" aria-live="polite">
+  <div class="speed"><span id="speed">0</span><small>km/h</small></div>
+  <div class="limit" id="limitBox" title="Limit prędkości"><span id="limit">–</span></div>
+  <dl>
+    <div><dt>Do celu</dt><dd id="dist">–</dd></div>
+    <div><dt>Czas</dt><dd id="eta">–</dd></div>
+  </dl>
+</aside>
+
+<div id="status" class="status">Łączenie z serwerem telemetrii…</div>
+
+<button id="gear" class="gear" type="button" aria-label="Ustawienia">⚙</button>
+<dialog id="settings">
+  <form method="dialog">
+    <h2>Ustawienia</h2>
+    <label>Adres serwera telemetrii
+      <input id="serverInput" type="text" placeholder="http://localhost:25555">
+    </label>
+    <label class="row"><input id="followInput" type="checkbox" checked> Mapa podąża za ciężarówką</label>
+    <div class="actions">
+      <button class="btn" value="cancel">Anuluj</button>
+      <button class="btn primary" id="saveBtn" value="ok">Zapisz</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
