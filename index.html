@@ -28,18 +28,25 @@
 
 <main class="wrap">
   <section>
-    <h2>Zanim zaczniesz: serwer telemetrii</h2>
-    <p>Aplikacja pobiera dane z gry przez darmowy serwer telemetrii. Jest potrzebny raz, działa dla obu gier.</p>
-    <p><a class="btn" href="https://github.com/Funbit/ets2-telemetry-server" target="_blank" rel="noopener">Pobierz serwer telemetrii</a></p>
+    <h2>Krok 1: zainstaluj serwer telemetrii</h2>
+    <p>Aplikacja pobiera dane z gry przez darmowy serwer telemetrii. Instalujesz go raz, działa w ETS2 i ATS.</p>
+    <ol class="steps">
+      <li>Otwórz stronę serwera: <a href="https://github.com/Funbit/ets2-telemetry-server" target="_blank" rel="noopener">github.com/Funbit/ets2-telemetry-server</a>.</li>
+      <li>Kliknij zielony przycisk <strong>Code</strong>, a potem <strong>Download ZIP</strong>.</li>
+      <li>Rozpakuj pobrany plik ZIP w dowolne miejsce (prawy przycisk, Wyodrębnij wszystko).</li>
+      <li>Wejdź do folderu <code>server</code> i uruchom <code>Ets2Telemetry.exe</code>.</li>
+      <li>Kliknij <strong>Install</strong> i zgódź się na uprawnienia administratora. Instalator sam znajdzie grę i doda wtyczkę.</li>
+      <li>Wybierz swoją kartę sieciową (Wi-Fi lub Ethernet) i kliknij OK.</li>
+    </ol>
+    <p><a class="btn" href="https://github.com/Funbit/ets2-telemetry-server" target="_blank" rel="noopener">Otwórz stronę serwera</a></p>
   </section>
 
   <section>
-    <h2>Uruchomienie</h2>
+    <h2>Krok 2: uruchom nawigację</h2>
     <ol class="steps">
-      <li><strong>Zainstaluj serwer telemetrii</strong> i uruchom go. Przy instalacji zgódź się na wtyczkę do ETS2 i ATS.</li>
-      <li><strong>Włącz grę.</strong> Na pasku serwera powinien pojawić się status połączenia.</li>
+      <li><strong>Włącz serwer</strong> (<code>Ets2Telemetry.exe</code>) i grę. Na pasku serwera powinien pojawić się status <em>Connected to the simulator</em>.</li>
       <li><strong>Otwórz tę aplikację</strong> na drugim monitorze i naciśnij F11, żeby wejść w pełny ekran.</li>
-      <li><strong>Tablet lub telefon:</strong> w ustawieniach aplikacji wpisz adres komputera, np. <code>http://192.168.0.15:25555</code>.</li>
+      <li><strong>Tablet lub telefon:</strong> w ustawieniach aplikacji (ikona ⚙) wpisz adres komputera, np. <code>http://192.168.0.15:25555</code>.</li>
     </ol>
   </section>
 
