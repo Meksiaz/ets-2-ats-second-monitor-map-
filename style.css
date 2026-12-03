@@ -1,3 +1,8 @@
+/*!
+ * ETS2 / ATS Second Monitor Navigation: styles
+ * Copyright (c) 2026 Meksiaz
+ * Released under the MIT License (see LICENSE).
+ */
 :root{
   --asphalt:#1c2530; --asphalt-2:#26323f; --paint:#f2c230; --chalk:#eef1f4; --muted:#9aa7b4; --alert:#ff5a4d;
   --head:"Barlow Condensed","Arial Narrow",sans-serif; --body:"Barlow",system-ui,sans-serif;
@@ -6,9 +11,11 @@
 html,body{margin:0;height:100%}
 body{background:var(--asphalt);color:var(--chalk);font:400 1.05rem/1.55 var(--body)}
 :focus-visible{outline:3px solid var(--paint);outline-offset:2px}
-h1,h2{font-family:var(--head);font-weight:700;line-height:1.05;margin:0 0 .6em}
+a{color:var(--paint)}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;margin:0 0 .6em}
 h1{font-size:clamp(2.2rem,6vw,4.2rem);max-width:18ch}
 h2{font-size:1.9rem}
+h3{font-size:1.4rem;margin-top:1.6rem}
 code{background:var(--asphalt-2);padding:.1em .4em;border-radius:4px}
 .wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
 .btn{display:inline-block;font:600 1.1rem var(--head);letter-spacing:.02em;color:var(--chalk);background:var(--asphalt-2);
@@ -25,6 +32,7 @@ code{background:var(--asphalt-2);padding:.1em .4em;border-radius:4px}
 main section{padding:2.2rem 0 .5rem}
 .steps{padding-left:1.3rem}.steps li{margin:.7rem 0;padding-left:.3rem}
 .foot{color:var(--muted);padding:2.5rem 1.25rem 3rem;font-size:.9rem}
+.foot p{margin:.3rem 0}
 
 /* Widok nawigacji */
 .appview{overflow:hidden}
@@ -38,10 +46,13 @@ main section{padding:2.2rem 0 .5rem}
   display:grid;place-items:center;font:700 1.5rem var(--head)}
 .limit.over{background:var(--alert);color:#fff;border-color:#fff}
 dl{margin:0;display:grid;gap:.3rem}dl div{display:flex;gap:.6rem;align-items:baseline}
-dt{color:var(--muted);min-width:4.2rem}dd{margin:0;font:700 1.6rem var(--head)}
+dt{color:var(--muted);min-width:6.5rem}dd{margin:0;font:700 1.6rem var(--head)}
 .status{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:600;max-width:90vw;text-align:center;
   background:var(--asphalt-2);border:2px solid var(--paint);border-radius:8px;padding:.6rem 1rem}
 .status[hidden]{display:none}
+.copy{position:fixed;left:12px;bottom:12px;z-index:550;margin:0;font-size:.8rem;color:var(--muted);
+  background:rgba(28,37,48,.85);border-radius:6px;padding:.2rem .5rem}
+.copy a{color:var(--muted)}
 .gear{position:fixed;right:12px;bottom:12px;z-index:600;width:3rem;height:3rem;border-radius:50%;
   background:var(--asphalt-2);color:var(--chalk);border:2px solid var(--muted);font-size:1.4rem;cursor:pointer}
 dialog{background:var(--asphalt);color:var(--chalk);border:2px solid var(--muted);border-radius:10px;padding:1.4rem;width:min(26rem,92vw)}
@@ -49,5 +60,5 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog label{display:block;margin:.8rem 0}
 dialog input[type=text]{width:100%;margin-top:.3rem;padding:.6rem;border-radius:6px;border:2px solid var(--muted);background:var(--asphalt-2);color:var(--chalk);font:inherit}
 dialog .row{display:flex;gap:.6rem;align-items:center}
-@media (max-width:600px){.speed span{font-size:3rem}.panel{gap:.6rem;padding:.5rem .7rem}}
+@media (max-width:600px){.speed span{font-size:3rem}.panel{gap:.6rem;padding:.5rem .7rem}.copy{font-size:.7rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
