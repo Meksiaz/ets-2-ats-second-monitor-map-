@@ -1,3 +1,8 @@
+/*!
+ * ETS2 / ATS Second Monitor Navigation
+ * Copyright (c) 2026 Meksiaz
+ * Released under the MIT License (see LICENSE).
+ */
 const CFG = window.NAV_CONFIG;
 const store = {
   get: (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
@@ -9,10 +14,8 @@ let follow = store.get("follow", "1") === "1";
 const map = L.map("map", { crs: L.CRS.Simple, minZoom: -4, maxZoom: 4, zoomControl: false, attributionControl: !!CFG.tileAttribution });
 map.setView([0, 0], 1);
 
-let tilesOn = false;
 if (CFG.tileUrl) {
   L.tileLayer(CFG.tileUrl, { attribution: CFG.tileAttribution, noWrap: true }).addTo(map);
-  tilesOn = true;
 }
 
 const truckIcon = L.divIcon({
@@ -28,7 +31,6 @@ let first = true, last = null;
 
 function toMap(x, z, game) {
   const c = game === "ATS" ? CFG.ats : CFG.ets2;
-  // Oś Y w Leaflet rośnie w górę, a z w grze rośnie na południe.
   return [-(z * c.scaleY + c.offsetY), x * c.scaleX + c.offsetX];
 }
 
@@ -37,11 +39,35 @@ function setStatus(text) {
   $("status").hidden = !text;
 }
 
-function fmtEta(iso) {
+// Czas z nawigacji gry przychodzi jako data, w której godziny i minuty oznaczają czas w grze.
+function gameMinutes(iso) {
   const d = new Date(iso);
-  if (isNaN(d)) return "–";
-  const h = d.getUTCHours() + (d.getUTCDate() - 1) * 24, m = d.getUTCMinutes();
-  return h ? `${h} h ${String(m).padStart(2, "0")} min` : `${m} min`;
+  if (isNaN(d)) return null;
+  return (d.getUTCDate() - 1) * 1440 + d.getUTCHours() * 60 + d.getUTCMinutes();
+}
+
+function fmtMin(total) {
+  const m = Math.round(total);
+  const h = Math.floor(m / 60);
+  return h ? `${h} h ${String(m % 60).padStart(2, "0")} min` : `${m} min`;
+}
+
+function fmtClock(date) {
+  return date.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+}
+
+function showTimes(d, hasRoute) {
+  const gm = hasRoute ? gameMinutes(d.navigation.estimatedTime) : null;
+  if (gm === null || gm <= 0) {
+    $("etaGame").textContent = $("etaReal").textContent = $("arrival").textContent = "–";
+    return;
+  }
+  // timeScale: ile razy czas w grze płynie szybciej niż prawdziwy (zwykle 19)
+  const scale = d.game.timeScale > 0 ? d.game.timeScale : 1;
+  const realMin = gm / scale;
+  $("etaGame").textContent = fmtMin(gm);
+  $("etaReal").textContent = realMin < 1 ? "< 1 min" : fmtMin(realMin);
+  $("arrival").textContent = fmtClock(new Date(Date.now() + realMin * 60000));
 }
 
 async function tick() {
@@ -53,9 +79,7 @@ async function tick() {
     const p = d.truck.placement;
     const pos = toMap(p.x, p.z, d.game.gameName);
     marker.setLatLng(pos);
-    marker.getElement().style.transformOrigin = "center";
     const svg = marker.getElement().querySelector("svg");
-    // Kierunek w grze liczony jest przeciwnie do ruchu wskazówek zegara.
     if (svg) svg.style.transform = `rotate(${-p.heading * 360}deg)`;
 
     if (!last || Math.hypot(pos[0] - last[0], pos[1] - last[1]) > 5) {
@@ -70,9 +94,10 @@ async function tick() {
     $("speed").textContent = speed;
     $("limit").textContent = limit > 0 ? limit : "–";
     $("limitBox").classList.toggle("over", limit > 0 && speed > limit + 2);
+
     const km = d.navigation.estimatedDistance / 1000;
     $("dist").textContent = km > 0 ? `${km.toFixed(km < 10 ? 1 : 0)} km` : "–";
-    $("eta").textContent = km > 0 ? fmtEta(d.navigation.estimatedTime) : "–";
+    showTimes(d, km > 0);
   } catch {
     setStatus("Brak połączenia z serwerem telemetrii. Sprawdź, czy działa i czy adres w ustawieniach jest poprawny.");
   }
