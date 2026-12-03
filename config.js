@@ -1,3 +1,8 @@
+/*!
+ * ETS2 / ATS Second Monitor Navigation: configuration
+ * Copyright (c) 2026 Meksiaz
+ * Released under the MIT License (see LICENSE).
+ */
 // Ustawienia domyślne. Adres serwera i grę można zmienić też w aplikacji (ikona ustawień).
 window.NAV_CONFIG = {
   server: "http://localhost:25555",
