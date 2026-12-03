@@ -1,1 +1,15 @@
-PLACEHOLDER
+{
+  "name": "Nawigacja ETS2 / ATS",
+  "short_name": "Nawigacja",
+  "description": "© 2026 Meksiaz. Licencja MIT. Nawigacja na drugim ekranie dla ETS2 i ATS.",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#1c2530",
+  "theme_color": "#1c2530",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,1 +1,130 @@
-PLACEHOLDER
+<!doctype html>
+<!--
+  ETS2 / ATS Second Monitor Navigation
+  Copyright (c) 2026 Meksiaz. All rights reserved except as granted by the MIT License (see LICENSE).
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Meksiaz">
+<meta name="copyright" content="© 2026 Meksiaz. Licencja MIT.">
+<title>Nawigacja ETS2 / ATS na drugim ekranie</title>
+<meta name="theme-color" content="#1c2530">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="landing">
+<header class="hero">
+  <div class="wrap">
+    <h1>Nawigacja z Euro Truck Simulatora 2 i American Truck Simulatora na drugim monitorze</h1>
+    <p class="lead">Pozycja ciężarówki, prędkość, limit, dystans i czas do celu. Na tablecie, telefonie albo drugim ekranie komputera.</p>
+    <div class="actions">
+      <button id="installBtn" class="btn primary" type="button">Zainstaluj aplikację</button>
+      <a class="btn" href="app.html">Otwórz bez instalacji</a>
+    </div>
+    <p id="installHint" class="hint" role="status"></p>
+  </div>
+  <div class="lane" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Krok 1: pobierz serwer telemetrii</h2>
+    <p>Aplikacja pobiera dane z gry przez darmowy serwer telemetrii. Instalujesz go raz, działa w ETS2 i ATS. Potrzebujesz Windowsa (.NET Framework 4.5 jest w Windows 10 i 11 od razu).</p>
+    <p><a class="btn primary" href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/releases/latest/download/ets2-telemetry-server-master.zip">Pobierz serwer telemetrii (ZIP)</a></p>
+    <p class="hint">Serwer jest dziełem Funbit i działa na licencji GPL-3. Źródło: <a href="https://github.com/Funbit/ets2-telemetry-server" target="_blank" rel="noopener">github.com/Funbit/ets2-telemetry-server</a>.</p>
+  </section>
+
+  <section>
+    <h2>Krok 2: zainstaluj serwer</h2>
+    <ol class="steps">
+      <li><strong>Rozpakuj ZIP.</strong> Kliknij pobrany plik prawym przyciskiem i wybierz Wyodrębnij wszystko. Nie uruchamiaj plików z wnętrza ZIP-a, najpierw trzeba go rozpakować.</li>
+      <li><strong>Wejdź do folderu <code>server</code></strong> i uruchom plik <code>Ets2Telemetry.exe</code>.</li>
+      <li><strong>Jeśli Windows pokaże ostrzeżenie SmartScreen</strong>, kliknij Więcej informacji, potem Uruchom mimo to. Ostrzeżenie pojawia się przy każdym mało znanym programie.</li>
+      <li><strong>Kliknij przycisk Install</strong> i zgódź się na uprawnienia administratora. Instalacja robi się tylko raz. Instalator sam znajduje folder gry i kopiuje do niego wtyczkę.</li>
+      <li><strong>Zapora Windows.</strong> Instalator dodaje regułę dla portu 25555, otwartą tylko dla sieci lokalnej, więc nie jest widoczna z internetu.</li>
+      <li><strong>Wybierz kartę sieciową</strong> (Wi-Fi lub Ethernet, zależnie od tego, jak komputer łączy się z siecią) i kliknij OK.</li>
+    </ol>
+    <p class="hint">Pliki możesz sprawdzić na <a href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a>.</p>
+  </section>
+
+  <section>
+    <h2>Krok 3: sprawdź, czy działa</h2>
+    <ol class="steps">
+      <li><strong>Zostaw serwer włączony</strong> i uruchom Euro Truck Simulator 2 albo American Truck Simulator.</li>
+      <li><strong>Status w oknie serwera:</strong> powinien pokazać <em>Connected to the simulator</em>. Jeśli widzisz <em>Simulator is running</em>, wtyczka nie została poprawnie zainstalowana.</li>
+      <li><strong>Test w przeglądarce:</strong> wejdź na <code>http://localhost:25555/api/ets2/telemetry</code>. Gdy widzisz tekst z fragmentem <code>"connected": true</code>, dane z gry docierają do serwera.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Krok 4: zainstaluj aplikację nawigacji</h2>
+    <p>Instalacja jest opcjonalna. Dzięki niej nawigacja otwiera się we własnym oknie, bez paska przeglądarki, i ma ikonę na pulpicie lub ekranie głównym. Zawsze możesz zamiast tego kliknąć Otwórz bez instalacji.</p>
+
+    <h3>Komputer z Windows (Chrome lub Edge)</h3>
+    <ol class="steps">
+      <li>Kliknij żółty przycisk <strong>Zainstaluj aplikację</strong> na górze tej strony.</li>
+      <li>W okienku przeglądarki potwierdź przyciskiem <strong>Zainstaluj</strong>.</li>
+      <li>Aplikacja otworzy się w osobnym oknie. Ikonę znajdziesz w menu Start i możesz ją przypiąć do paska zadań.</li>
+      <li>Jeśli przycisk niczego nie robi, poszukaj w pasku adresu ikony instalacji albo wejdź w menu przeglądarki, Zapisz i udostępnij (Chrome) lub Aplikacje (Edge), Zainstaluj tę witrynę jako aplikację.</li>
+    </ol>
+
+    <h3>Firefox i Opera GX</h3>
+    <p>Firefox na komputerze nie instaluje stron jako aplikacji, a w Operze GX ta opcja może być niedostępna. Wtedy kliknij Otwórz bez instalacji, przeciągnij okno na drugi monitor i naciśnij F11.</p>
+
+    <h3>Telefon lub tablet z Androidem (Chrome)</h3>
+    <ol class="steps">
+      <li>Otwórz tę stronę w Chrome.</li>
+      <li>Kliknij przycisk <strong>Zainstaluj aplikację</strong> albo menu ⋮ i opcję Zainstaluj aplikację (czasem nazywa się Dodaj do ekranu głównego).</li>
+      <li>Potwierdź. Ikona pojawi się na ekranie głównym.</li>
+      <li>Po uruchomieniu kliknij ikonę ⚙ i wpisz adres serwera, np. <code>http://192.168.0.15:25555</code>. Adres IP komputera widać w oknie serwera.</li>
+    </ol>
+
+    <h3>iPhone lub iPad (Safari)</h3>
+    <ol class="steps">
+      <li>Otwórz tę stronę w Safari.</li>
+      <li>Kliknij ikonę Udostępnij (kwadrat ze strzałką).</li>
+      <li>Wybierz Do ekranu początkowego i potwierdź przyciskiem Dodaj.</li>
+    </ol>
+
+    <h3>Uwaga o ustawieniu ekranu</h3>
+    <p>Aplikacja jest ustawiona na układ poziomy. Telefon lub tablet obróć na szerokość, a na komputerze przeciągnij okno na drugi monitor i naciśnij F11.</p>
+  </section>
+
+  <section>
+    <h2>Krok 5: uruchom nawigację</h2>
+    <ol class="steps">
+      <li><strong>Włącz serwer</strong> (<code>Ets2Telemetry.exe</code>) i grę.</li>
+      <li><strong>Otwórz aplikację</strong> (z ikony albo przez Otwórz bez instalacji).</li>
+      <li><strong>Wjedź na trasę w grze.</strong> Gdy ciężarówka ruszy, na ekranie pojawi się strzałka, prędkość, limit, dystans i czas (w grze, prawdziwy oraz godzina przyjazdu).</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Najczęstsze problemy</h2>
+    <ol class="steps">
+      <li><strong>Aplikacja pokazuje brak połączenia:</strong> sprawdź, czy serwer jest włączony i czy adres w ustawieniach (⚙) jest poprawny.</li>
+      <li><strong>Z tabletu nic się nie łączy:</strong> wybierz w serwerze właściwą kartę sieciową, wyłącz na routerze izolację klientów (AP Isolation) i na próbę wyłącz zaporę innej firmy.</li>
+      <li><strong>Strona nie łączy się z serwerem z innego urządzenia:</strong> ta strona działa pod https, a przeglądarka może blokować połączenie z adresem http w sieci lokalnej. Wtedy uruchom stronę lokalnie na komputerze.</li>
+      <li><strong>Przycisk instalacji nic nie robi:</strong> odśwież stronę przez Ctrl+F5 i upewnij się, że w repozytorium są pliki <code>sw.js</code>, <code>manifest.json</code> i ikony.</li>
+      <li><strong>Cofnięcie instalacji serwera:</strong> zamknij grę i w menu serwera wybierz Server, Uninstall.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Dobrze wiedzieć</h2>
+    <p>Mapa kafelkowa jest opcjonalna, bo każda mapa ma własną kalibrację. Bez niej zobaczysz znacznik ciężarówki i ślad trasy. Jak podłączyć kafelki, opisuje plik <code>config.js</code>.</p>
+  </section>
+</main>
+<footer class="wrap foot">
+  <p>© 2026 Meksiaz. Kod udostępniony na <a href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/blob/main/LICENSE" target="_blank" rel="noopener">licencji MIT</a>.</p>
+  <p>Projekt nieoficjalny, niezwiązany z SCS Software. Euro Truck Simulator 2 i American Truck Simulator są znakami towarowymi SCS Software. Serwer telemetrii: Funbit, licencja GPL-3.</p>
+</footer>
+<script src="install.js"></script>
+</body>
+</html>
