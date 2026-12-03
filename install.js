@@ -1,4 +1,8 @@
-// Przycisk instalacji (PWA) + rejestracja service workera
+/*!
+ * ETS2 / ATS Second Monitor Navigation: install button
+ * Copyright (c) 2026 Meksiaz
+ * Released under the MIT License (see LICENSE).
+ */
 let deferredPrompt = null;
 const btn = document.getElementById("installBtn");
 const hint = document.getElementById("installHint");

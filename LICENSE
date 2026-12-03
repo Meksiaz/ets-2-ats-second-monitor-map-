@@ -31,3 +31,33 @@ third-party components listed below, which keep their own licenses.
 
 1. ETS2 Telemetry Web Server and Mobile Dashboard
    Author:  Funbit
+   Source:  https://github.com/Funbit/ets2-telemetry-server
+   License: GNU General Public License v3.0 (GPL-3.0)
+
+   This is a separate program, not part of this project's source code. If it
+   is redistributed (for example as a ZIP in this repository's Releases), it
+   must be kept unmodified together with its original LICENSE file and the
+   author's credit. Its source code is available at the address above.
+
+2. Telemetry plugin
+   Author:  SCS Software (official telemetry SDK)
+
+3. Leaflet
+   Source:  https://leafletjs.com/
+   License: BSD 2-Clause License
+   Loaded from a CDN, not included in this repository.
+
+4. Barlow and Barlow Condensed fonts
+   Source:  Google Fonts
+   License: SIL Open Font License 1.1
+   Loaded from Google Fonts, not included in this repository.
+
+
+==============================================================================
+TRADEMARKS AND DISCLAIMER
+==============================================================================
+
+This is an unofficial fan project. It is not affiliated with, authorized or
+endorsed by SCS Software. Euro Truck Simulator 2 and American Truck Simulator
+are trademarks of SCS Software s.r.o. All other trademarks are the property of
+their respective owners.

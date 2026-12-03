@@ -10,6 +10,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{background:var(--asphalt);color:var(--chalk);font:400 1.05rem/1.55 var(--body)}
+body.landing{height:auto}
 :focus-visible{outline:3px solid var(--paint);outline-offset:2px}
 a{color:var(--paint)}
 h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.05;margin:0 0 .6em}
@@ -25,7 +26,6 @@ code{background:var(--asphalt-2);padding:.1em .4em;border-radius:4px}
 .actions{display:flex;gap:.8rem;flex-wrap:wrap;margin:1.6rem 0 .8rem}
 .hint{color:var(--muted);min-height:1.5em;margin:0}
 
-/* Strona startowa: przerywana linia środkowa drogi */
 .hero{padding:4.5rem 0 0;background:var(--asphalt)}
 .hero .lead{font-size:1.25rem;max-width:34rem;color:var(--muted)}
 .lane{height:14px;margin-top:3.5rem;background:repeating-linear-gradient(90deg,var(--paint) 0 56px,transparent 56px 112px)}
@@ -34,7 +34,6 @@ main section{padding:2.2rem 0 .5rem}
 .foot{color:var(--muted);padding:2.5rem 1.25rem 3rem;font-size:.9rem}
 .foot p{margin:.3rem 0}
 
-/* Widok nawigacji */
 .appview{overflow:hidden}
 #map{position:fixed;inset:0;background:var(--asphalt)}
 .truck-icon svg{transition:transform .15s linear;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
