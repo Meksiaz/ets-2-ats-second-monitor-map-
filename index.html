@@ -4,102 +4,96 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#1c2530">
-  <title>Nawigacja ETS2 / ATS na drugim ekranie</title>
+
+  <title>TruckNav — nawigacja ETS2 / ATS</title>
+
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="icon-192.png">
   <link rel="stylesheet" href="style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 </head>
+
 <body class="landing">
   <header class="hero">
     <div class="wrap">
-      <h1>Nawigacja z Euro Truck Simulatora 2 i American Truck Simulatora na drugim monitorze</h1>
-      <p class="lead">Pozycja ciężarówki, prędkość, limit, dystans i czas do celu. Na tablecie, telefonie albo drugim ekranie komputera.</p>
+      <h1>TruckNav dla ETS2 i ATS</h1>
+
+      <p class="lead">
+        Nawigacja dla Euro Truck Simulator 2 i American Truck Simulator
+        na drugim ekranie komputera, tablecie lub telefonie.
+      </p>
+
       <div class="actions">
-        <a id="downloadInstaller" class="btn primary" href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/releases/latest/download/TruckNav-Setup-1.0.0.exe" download>Pobierz i zainstaluj TruckNav</a>
-        <a class="btn" href="app.html">Otwórz bez instalacji</a>
+        <a
+          class="btn primary"
+          href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/releases/latest/download/TruckNav-Setup-1.0.0.exe"
+          download
+        >
+          Pobierz i zainstaluj TruckNav
+        </a>
+
+        <a class="btn" href="app.html">
+          Otwórz bez instalacji
+        </a>
       </div>
-      <p class="hint">Po pobraniu otwórz plik instalatora i wykonaj kroki kreatora. Instalacja nie uruchamia się automatycznie z przeglądarki.</p>
     </div>
+
     <div class="lane" aria-hidden="true"></div>
   </header>
 
   <main class="wrap">
     <section>
-      <h2>Krok 1: pobierz serwer telemetrii</h2>
-      <p>Aplikacja pobiera dane z gry przez darmowy serwer telemetrii. Instalujesz go raz i działa on w ETS2 oraz ATS. Potrzebujesz Windowsa; .NET Framework 4.5 jest dostępny w Windows 10 i 11.</p>
-      <p><a class="btn primary" href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/releases/latest/download/ets2-telemetry-server-master.zip">Pobierz serwer telemetrii (ZIP)</a></p>
-      <p class="hint">Serwer jest dziełem Funbit i działa na licencji GPL-3. Źródło: <a href="https://github.com/Funbit/ets2-telemetry-server" target="_blank" rel="noopener">github.com/Funbit/ets2-telemetry-server</a>.</p>
-    </section>
+      <h2>Instalacja programu Windows</h2>
 
-    <section>
-      <h2>Krok 2: zainstaluj serwer</h2>
       <ol class="steps">
-        <li><strong>Rozpakuj ZIP.</strong> Kliknij pobrany plik prawym przyciskiem i wybierz „Wyodrębnij wszystko”. Nie uruchamiaj plików bezpośrednio z archiwum.</li>
-        <li><strong>Wejdź do folderu <code>server</code></strong> i uruchom <code>Ets2Telemetry.exe</code>.</li>
-        <li><strong>Jeśli Windows pokaże ostrzeżenie SmartScreen</strong>, kliknij „Więcej informacji”, a potem „Uruchom mimo to”.</li>
-        <li><strong>Kliknij przycisk Install</strong> i potwierdź uprawnienia administratora. Instalator wyszuka folder gry i skopiuje wtyczkę.</li>
-        <li><strong>Zapora Windows.</strong> Instalator dodaje regułę dla portu 25555, ograniczoną do sieci lokalnej.</li>
-        <li><strong>Wybierz kartę sieciową</strong> (Wi-Fi lub Ethernet) i kliknij OK.</li>
-      </ol>
-      <p class="hint">Pliki możesz sprawdzić na <a href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a>.</p>
-    </section>
-
-    <section>
-      <h2>Krok 3: sprawdź, czy działa</h2>
-      <ol class="steps">
-        <li>Zostaw serwer włączony i uruchom Euro Truck Simulator 2 albo American Truck Simulator.</li>
-        <li><strong>Status w oknie serwera:</strong> powinien pokazać <em>Connected to the simulator</em>.</li>
-        <li><strong>Test w przeglądarce:</strong> otwórz <code>http://localhost:25555/api/ets2/telemetry</code>. Dane z gry powinny zawierać <code>"connected": true</code>.</li>
+        <li>Kliknij przycisk <strong>Pobierz i zainstaluj TruckNav</strong>.</li>
+        <li>Pobierz plik <code>TruckNav-Setup-1.0.0.exe</code>.</li>
+        <li>Otwórz pobrany plik.</li>
+        <li>Zaakceptuj licencję i wybierz folder instalacji.</li>
+        <li>Kliknij <strong>Instaluj</strong>.</li>
+        <li>Po zakończeniu uruchom TruckNav z menu Start lub ikony pulpitu.</li>
       </ol>
     </section>
 
     <section>
-      <h2>Krok 4: zainstaluj aplikację nawigacji</h2>
-      <ol class="steps">
-        <li>Kliknij przycisk <strong>Pobierz i zainstaluj TruckNav</strong> u góry strony.</li>
-        <li>Po pobraniu otwórz plik <code>TruckNav-Setup-1.0.0.exe</code>.</li>
-        <li>W kreatorze wybierz ustawienia instalacji, przeczytaj i zaakceptuj licencję, a następnie kliknij <strong>Instaluj</strong>.</li>
-        <li>Na końcu możesz wybrać, czy uruchomić aplikację. Skrót znajdziesz w menu Start lub na pulpicie.</li>
-      </ol>
-      <p>Instalacja jest opcjonalna. Możesz kliknąć <strong>Otwórz bez instalacji</strong> i używać aplikacji w przeglądarce.</p>
-      <h3>Telefon lub tablet</h3>
-      <p>Otwórz stronę aplikacji w przeglądarce i dodaj ją do ekranu głównego. W aplikacji kliknij ⚙ i wpisz adres serwera, np. <code>http://192.168.0.15:25555</code>.</p>
-      <h3>Ustawienie ekranu</h3>
-      <p>Aplikacja jest ustawiona na układ poziomy. Na komputerze przeciągnij okno na drugi monitor i naciśnij F11.</p>
+      <h2>Serwer telemetrii</h2>
+
+      <p>
+        Pobierz i zainstaluj serwer telemetrii, a następnie uruchom
+        Euro Truck Simulator 2 lub American Truck Simulator.
+      </p>
+
+      <a
+        class="btn primary"
+        href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/releases/latest/download/ets2-telemetry-server-master.zip"
+      >
+        Pobierz serwer telemetrii
+      </a>
     </section>
 
     <section>
-      <h2>Krok 5: uruchom nawigację</h2>
-      <ol class="steps">
-        <li>Włącz serwer (<code>Ets2Telemetry.exe</code>) i grę.</li>
-        <li>Otwórz TruckNav z ikony albo przez „Otwórz bez instalacji”.</li>
-        <li>Wjedź na trasę. Aplikacja pokaże pozycję, prędkość, limit, dystans i szacowany czas.</li>
-      </ol>
-    </section>
+      <h2>Uruchomienie</h2>
 
-    <section>
-      <h2>Najczęstsze problemy</h2>
       <ol class="steps">
-        <li><strong>Aplikacja pokazuje brak połączenia:</strong> sprawdź, czy serwer działa i czy adres w ustawieniach (⚙) jest poprawny.</li>
-        <li><strong>Tablet się nie łączy:</strong> wybierz właściwą kartę sieciową w serwerze i sprawdź ustawienia sieci lokalnej.</li>
-        <li><strong>Przycisk pobierania nie działa:</strong> sprawdź, czy plik <code>TruckNav-Setup-1.0.0.exe</code> został dodany jako asset do najnowszego GitHub Release.</li>
-        <li><strong>Cofnięcie instalacji serwera:</strong> zamknij grę i w menu serwera wybierz <strong>Server → Uninstall</strong>.</li>
+        <li>Uruchom <code>Ets2Telemetry.exe</code>.</li>
+        <li>Uruchom TruckNav.</li>
+        <li>Wjedź na trasę w grze.</li>
       </ol>
-    </section>
-
-    <section>
-      <h2>Dobrze wiedzieć</h2>
-      <p>Mapa kafelkowa jest opcjonalna. Bez niej zobaczysz znacznik ciężarówki i ślad trasy. Szczegóły konfiguracji są w pliku <code>config.js</code>.</p>
     </section>
   </main>
 
   <footer class="wrap foot">
-    <p>© 2026 Meksiaz. Kod udostępniony na <a href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/blob/main/LICENSE" target="_blank" rel="noopener">licencji MIT</a>.</p>
-    <p>Projekt nieoficjalny, niezwiązany z SCS Software. Euro Truck Simulator 2 i American Truck Simulator są znakami towarowymi SCS Software. Serwer telemetrii: Funbit, licencja GPL-3.</p>
+    <p>
+      © 2026 Meksiaz.
+      <a
+        href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/blob/main/LICENSE"
+        target="_blank"
+        rel="noopener"
+      >
+        Licencja MIT
+      </a>
+    </p>
   </footer>
+
   <script src="i18n.js"></script>
 </body>
 </html>
