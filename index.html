@@ -27,26 +27,89 @@
 </header>
 
 <main class="wrap">
+
   <section>
-    <h2>Krok 1: zainstaluj serwer telemetrii</h2>
-    <p>Aplikacja pobiera dane z gry przez darmowy serwer telemetrii. Instalujesz go raz, działa w ETS2 i ATS.</p>
-    <ol class="steps">
-      <li>Otwórz stronę serwera: <a href="https://github.com/Funbit/ets2-telemetry-server" target="_blank" rel="noopener">github.com/Funbit/ets2-telemetry-server</a>.</li>
-      <li>Kliknij zielony przycisk <strong>Code</strong>, a potem <strong>Download ZIP</strong>.</li>
-      <li>Rozpakuj pobrany plik ZIP w dowolne miejsce (prawy przycisk, Wyodrębnij wszystko).</li>
-      <li>Wejdź do folderu <code>server</code> i uruchom <code>Ets2Telemetry.exe</code>.</li>
-      <li>Kliknij <strong>Install</strong> i zgódź się na uprawnienia administratora. Instalator sam znajdzie grę i doda wtyczkę.</li>
-      <li>Wybierz swoją kartę sieciową (Wi-Fi lub Ethernet) i kliknij OK.</li>
-    </ol>
-    <p><a class="btn" href="https://github.com/Funbit/ets2-telemetry-server" target="_blank" rel="noopener">Otwórz stronę serwera</a></p>
+    <h2>Krok 1: pobierz serwer telemetrii</h2>
+    <p>Aplikacja pobiera dane z gry przez darmowy serwer telemetrii. Instalujesz go raz, działa w ETS2 i ATS. Potrzebujesz Windowsa (.NET Framework 4.5 jest w Windows 10 i 11 od razu).</p>
+    <p>
+      <a class="btn primary" href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/releases/latest/download/ets2-telemetry-server-master.zip">Pobierz serwer telemetrii (ZIP)</a>
+    </p>
+    <p class="hint">Serwer jest dziełem Funbit i działa na licencji GPL-3. Źródło: <a href="https://github.com/Funbit/ets2-telemetry-server" target="_blank" rel="noopener">github.com/Funbit/ets2-telemetry-server</a>. Jeśli przycisk nie pobiera pliku, pobierz ZIP bezpośrednio z tej strony (zielony przycisk Code, potem Download ZIP).</p>
   </section>
 
   <section>
-    <h2>Krok 2: uruchom nawigację</h2>
+    <h2>Krok 2: zainstaluj serwer</h2>
     <ol class="steps">
-      <li><strong>Włącz serwer</strong> (<code>Ets2Telemetry.exe</code>) i grę. Na pasku serwera powinien pojawić się status <em>Connected to the simulator</em>.</li>
-      <li><strong>Otwórz tę aplikację</strong> na drugim monitorze i naciśnij F11, żeby wejść w pełny ekran.</li>
-      <li><strong>Tablet lub telefon:</strong> w ustawieniach aplikacji (ikona ⚙) wpisz adres komputera, np. <code>http://192.168.0.15:25555</code>.</li>
+      <li><strong>Rozpakuj ZIP.</strong> Kliknij pobrany plik prawym przyciskiem i wybierz Wyodrębnij wszystko. Nie uruchamiaj plików z wnętrza ZIP-a, najpierw trzeba go rozpakować.</li>
+      <li><strong>Wejdź do folderu <code>server</code></strong> i uruchom plik <code>Ets2Telemetry.exe</code>.</li>
+      <li><strong>Jeśli Windows pokaże ostrzeżenie SmartScreen</strong>, kliknij Więcej informacji, potem Uruchom mimo to. Ostrzeżenie pojawia się przy każdym mało znanym programie.</li>
+      <li><strong>Kliknij przycisk Install</strong> i zgódź się na uprawnienia administratora. Instalacja robi się tylko raz. Instalator sam znajduje folder gry i kopiuje do niego wtyczkę <code>ets2-telemetry-server.dll</code>.</li>
+      <li><strong>Zapora Windows.</strong> Instalator dodaje regułę dla portu 25555, otwartą tylko dla sieci lokalnej, więc nie jest widoczna z internetu.</li>
+      <li><strong>Wybierz kartę sieciową</strong> (Wi-Fi lub Ethernet, zależnie od tego, jak komputer łączy się z siecią) i kliknij OK.</li>
+    </ol>
+    <p class="hint">Pliki możesz sprawdzić na <a href="https://www.virustotal.com/" target="_blank" rel="noopener">VirusTotal</a>.</p>
+  </section>
+
+  <section>
+    <h2>Krok 3: sprawdź, czy działa</h2>
+    <ol class="steps">
+      <li><strong>Zostaw serwer włączony</strong> i uruchom Euro Truck Simulator 2 albo American Truck Simulator.</li>
+      <li><strong>Status w oknie serwera:</strong> powinien pokazać <em>Connected to the simulator</em>. Jeśli widzisz <em>Simulator is running</em>, wtyczka nie została poprawnie zainstalowana (powtórz krok 2). Jeśli <em>Simulator is not running</em>, a gra działa, Twoja wersja gry może być niezgodna.</li>
+      <li><strong>Test w przeglądarce:</strong> wejdź na <code>http://localhost:25555/api/ets2/telemetry</code>. Gdy widzisz tekst z fragmentem <code>"connected": true</code>, dane z gry docierają.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Krok 4: zainstaluj aplikację nawigacji</h2>
+    <p>Instalacja jest opcjonalna. Dzięki niej nawigacja otwiera się we własnym oknie, bez paska przeglądarki, i ma ikonę na pulpicie lub ekranie głównym. Zawsze możesz zamiast tego kliknąć Otwórz bez instalacji.</p>
+
+    <h3>Komputer z Windows (Chrome lub Edge)</h3>
+    <ol class="steps">
+      <li>Kliknij żółty przycisk <strong>Zainstaluj aplikację</strong> na górze tej strony.</li>
+      <li>W okienku przeglądarki potwierdź przyciskiem <strong>Zainstaluj</strong>.</li>
+      <li>Aplikacja otworzy się w osobnym oknie. Ikonę znajdziesz w menu Start i możesz ją przypiąć do paska zadań.</li>
+      <li>Jeśli przycisk niczego nie robi, poszukaj w pasku adresu ikony instalacji (monitor ze strzałką) albo wejdź w menu przeglądarki, Zapisz i udostępnij (Chrome) lub Aplikacje (Edge), Zainstaluj tę witrynę jako aplikację.</li>
+    </ol>
+
+    <h3>Opera GX</h3>
+    <p>Nie mam pewności, że Opera GX oferuje instalację stron jako aplikacji na komputerze. Jeśli przycisk pokaże tylko podpowiedź i w pasku adresu nie ma ikony instalacji, otwórz stronę zwykłą kartą, kliknij Otwórz bez instalacji i naciśnij F11. Efekt na drugim monitorze będzie ten sam.</p>
+
+    <h3>Telefon lub tablet z Androidem (Chrome)</h3>
+    <ol class="steps">
+      <li>Otwórz tę stronę w Chrome.</li>
+      <li>Kliknij przycisk <strong>Zainstaluj aplikację</strong> albo menu ⋮ i opcję Zainstaluj aplikację (czasem nazywa się Dodaj do ekranu głównego).</li>
+      <li>Potwierdź. Ikona pojawi się na ekranie głównym.</li>
+      <li>Po uruchomieniu kliknij ikonę ⚙ i wpisz adres serwera, np. <code>http://192.168.0.15:25555</code>. Adres IP komputera widać w oknie serwera.</li>
+    </ol>
+
+    <h3>iPhone lub iPad (Safari)</h3>
+    <ol class="steps">
+      <li>Otwórz tę stronę w Safari (w innych przeglądarkach na iOS ta opcja bywa niedostępna).</li>
+      <li>Kliknij ikonę Udostępnij (kwadrat ze strzałką).</li>
+      <li>Wybierz Do ekranu początkowego i potwierdź przyciskiem Dodaj.</li>
+    </ol>
+
+    <h3>Uwaga o ustawieniu ekranu</h3>
+    <p>Aplikacja jest ustawiona na układ poziomy. Telefon lub tablet obróć na szerokość, a na komputerze przeciągnij okno na drugi monitor i naciśnij F11.</p>
+  </section>
+
+  <section>
+    <h2>Krok 5: uruchom nawigację</h2>
+    <ol class="steps">
+      <li><strong>Włącz serwer</strong> (<code>Ets2Telemetry.exe</code>) i grę.</li>
+      <li><strong>Otwórz aplikację</strong> (z ikony albo przez Otwórz bez instalacji).</li>
+      <li><strong>Wjedź na trasę w grze.</strong> Gdy ciężarówka ruszy, na ekranie pojawi się strzałka, prędkość, limit, dystans i czas.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Najczęstsze problemy</h2>
+    <ol class="steps">
+      <li><strong>Aplikacja pokazuje brak połączenia:</strong> sprawdź, czy serwer jest włączony i czy adres w ustawieniach (⚙) jest poprawny.</li>
+      <li><strong>Z tabletu nic się nie łączy:</strong> wybierz w serwerze właściwą kartę sieciową, wyłącz na routerze izolację klientów (AP Isolation) i na próbę wyłącz zaporę innych producentów.</li>
+      <li><strong>Strona nie łączy się z serwerem z innego urządzenia:</strong> ta strona działa pod https, a przeglądarka może blokować połączenie z adresem http w sieci lokalnej. Wtedy otwórz na tablecie bezpośrednio panel serwera pod adresem <code>http://IP-komputera:25555</code>.</li>
+      <li><strong>Przycisk instalacji nic nie robi:</strong> odśwież stronę przez Ctrl+F5, upewnij się, że w repozytorium są pliki <code>sw.js</code>, <code>manifest.json</code> i ikony.</li>
+      <li><strong>Cofnięcie instalacji serwera:</strong> zamknij grę i w menu serwera wybierz Server, Uninstall.</li>
     </ol>
   </section>
 
@@ -54,8 +117,9 @@
     <h2>Dobrze wiedzieć</h2>
     <p>Mapa kafelkowa jest opcjonalna, bo każda mapa ma własną kalibrację. Bez niej zobaczysz znacznik ciężarówki i ślad trasy. Jak podłączyć kafelki, opisuje plik <code>config.js</code>.</p>
   </section>
+
 </main>
-<footer class="wrap foot">Projekt nieoficjalny, niezwiązany z SCS Software.</footer>
+<footer class="wrap foot">Projekt nieoficjalny, niezwiązany z SCS Software. Serwer telemetrii: Funbit, licencja GPL-3.</footer>
 <script src="install.js"></script>
 </body>
 </html>
