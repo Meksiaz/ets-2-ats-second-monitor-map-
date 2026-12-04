@@ -46,12 +46,64 @@
     <div class="actions">
       <button class="btn" value="cancel">Anuluj</button>
       <button class="btn primary" id="saveBtn" value="ok">Zapisz</button>
+      <button class="btn admin-button" id="openAdminBtn" type="button">Logowanie administratora</button>
     </div>
   </form>
 </dialog>
 
+<dialog id="adminLoginDialog">
+  <form id="adminLoginForm">
+    <h2>Logowanie administratora</h2>
+    <label>Login administratora
+      <input id="adminLogin" type="text" autocomplete="username" required maxlength="128">
+    </label>
+    <label>Hasło
+      <input id="adminPassword" type="password" autocomplete="current-password" required maxlength="1024">
+    </label>
+    <p id="adminLoginHint" class="hint" role="status">Użyj danych skonfigurowanych w Cloudflare Pages.</p>
+    <div class="actions">
+      <button class="btn" id="closeAdminLogin" type="button">Anuluj</button>
+      <button class="btn primary" id="adminLoginSubmit" type="submit">Zaloguj</button>
+    </div>
+  </form>
+</dialog>
+
+<aside id="adminPanel" class="admin-panel" hidden aria-label="Panel administratora">
+  <header class="admin-header">
+    <h2>Panel administratora</h2>
+    <button id="closeAdminPanel" class="admin-close" type="button" aria-label="Zamknij">×</button>
+  </header>
+  <div class="admin-content">
+    <section>
+      <h3>Stan aplikacji</h3>
+      <dl class="admin-stats">
+        <div><dt>Telemetria</dt><dd id="adminTelemetryStatus">Nie sprawdzono</dd></div>
+        <div><dt>Pozycja gry</dt><dd id="adminPosition">—</dd></div>
+        <div><dt>Zoom mapy</dt><dd id="adminZoom">—</dd></div>
+        <div><dt>Kafelki</dt><dd id="adminTileStatus">—</dd></div>
+      </dl>
+    </section>
+    <section>
+      <h3>Narzędzia diagnostyczne</h3>
+      <div class="admin-actions">
+        <button id="checkTelemetryBtn" type="button">Sprawdź telemetrię</button>
+        <button id="checkTilesBtn" type="button">Sprawdź kafelki</button>
+        <button id="refreshDiagnosticsBtn" type="button">Odśwież stan</button>
+        <button id="downloadDiagnosticsBtn" type="button">Pobierz raport</button>
+        <button id="clearAdminLogBtn" type="button">Wyczyść log</button>
+        <button id="logoutAdminBtn" type="button">Wyloguj</button>
+      </div>
+    </section>
+    <section>
+      <h3>Log aplikacji</h3>
+      <pre id="adminLog" class="admin-log" aria-live="polite"></pre>
+    </section>
+  </div>
+</aside>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="admin.js"></script>
 </body>
 </html>
