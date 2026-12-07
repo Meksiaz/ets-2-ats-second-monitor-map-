@@ -1,0 +1,98 @@
+<!doctype html>
+<!--
+  ETS2 / ATS Second Monitor Navigation: admin
+  Copyright (c) 2026 Meksiaz. All rights reserved (see LICENSE).
+-->
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel administratora</title>
+<link rel="icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  pre{background:var(--asphalt-2);padding:1rem;border-radius:6px;overflow-x:auto;white-space:pre-wrap}
+  input[type=text]{width:100%;max-width:26rem;padding:.6rem;border-radius:6px;border:2px solid var(--muted);background:var(--asphalt-2);color:var(--chalk);font:inherit}
+  .links a{display:inline-block;margin:.3rem .8rem .3rem 0}
+</style>
+</head>
+<body class="landing">
+<main class="wrap">
+  <h1 style="margin-top:3rem">Panel administratora</h1>
+  <p class="hint">Strona jest chroniona przez Cloudflare Access. Nie wpisuj tu haseł ani kluczy API.</p>
+
+  <section>
+    <h2>Statystyki</h2>
+    <p class="links">
+      <a class="btn" href="https://dash.cloudflare.com/" target="_blank" rel="noopener">Cloudflare (odwiedziny)</a>
+      <a class="btn" href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/graphs/traffic" target="_blank" rel="noopener">GitHub Traffic</a>
+      <a class="btn" href="https://github.com/Meksiaz/ets-2-ats-second-monitor-map-/actions" target="_blank" rel="noopener">GitHub Actions</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Pobrania plików z Releases</h2>
+    <pre id="downloads">Ładowanie…</pre>
+    <button class="btn" type="button" id="reload">Odśwież</button>
+  </section>
+
+  <section>
+    <h2>Test serwera telemetrii</h2>
+    <p class="hint">Działa tylko, jeśli serwer jest na tym samym komputerze lub w tej samej sieci.</p>
+    <p><input type="text" id="srv" value="http://localhost:25555" aria-label="Adres serwera telemetrii"></p>
+    <p><button class="btn primary" type="button" id="test">Testuj</button></p>
+    <pre id="result">Naciśnij Testuj.</pre>
+  </section>
+</main>
+
+<script>
+const REPO = "Meksiaz/ets-2-ats-second-monitor-map-";
+const FIELDS = ["game.connected", "game.gameName", "game.timeScale", "truck.speed",
+  "truck.placement.x", "truck.placement.z", "truck.placement.heading",
+  "navigation.estimatedDistance", "navigation.estimatedTime", "navigation.speedLimit"];
+const $ = (id) => document.getElementById(id);
+const get = (o, p) => p.split(".").reduce((v, k) => (v == null ? undefined : v[k]), o);
+
+async function loadDownloads() {
+  const out = $("downloads");
+  out.textContent = "Ładowanie…";
+  try {
+    const r = await fetch("https://api.github.com/repos/" + REPO + "/releases");
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const rel = await r.json();
+    const rows = [];
+    rel.forEach((x) => (x.assets || []).forEach((a) => rows.push(x.tag_name + "  " + a.name + ": " + a.download_count)));
+    out.textContent = rows.length ? rows.join("\n") : "Brak plików w wydaniach.";
+  } catch (e) {
+    out.textContent = "Nie udało się pobrać danych: " + e.message;
+  }
+}
+
+async function testServer() {
+  const base = $("srv").value.trim().replace(/\/$/, "");
+  const out = $("result");
+  out.textContent = "Test…";
+  const t0 = performance.now();
+  try {
+    const r = await fetch(base + "/api/ets2/telemetry", { cache: "no-store" });
+    const ms = Math.round(performance.now() - t0);
+    const d = await r.json();
+    const lines = ["HTTP " + r.status + ", " + ms + " ms", ""];
+    FIELDS.forEach((f) => {
+      const v = get(d, f);
+      lines.push((v === undefined ? "BRAK  " : "OK    ") + f + (v === undefined ? "" : " = " + v));
+    });
+    out.textContent = lines.join("\n");
+  } catch (e) {
+    out.textContent = "Błąd: " + e.message + "\nSprawdź, czy serwer działa i czy adres jest poprawny.";
+  }
+}
+
+$("reload").addEventListener("click", loadDownloads);
+$("test").addEventListener("click", testServer);
+loadDownloads();
+</script>
+</body>
+</html>
