@@ -1,7 +1,7 @@
 /*!
  * ETS2 / ATS Second Monitor Navigation
  * Copyright (c) 2026 Meksiaz
- * Released under the MIT License (see LICENSE).
+ * All rights reserved (see LICENSE).
  */
 const CFG = window.NAV_CONFIG;
 const store = {
@@ -34,10 +34,13 @@ function toMap(x, z, game) {
   return [-(z * c.scaleY + c.offsetY), x * c.scaleX + c.offsetX];
 }
 
-function setStatus(text) {
-  $("status").textContent = text;
-  $("status").hidden = !text;
+let statusKey = "connecting";
+function setStatus(key) {
+  statusKey = key;
+  $("status").textContent = key ? I18N.t(key) : "";
+  $("status").hidden = !key;
 }
+window.addEventListener("langchange", () => setStatus(statusKey));
 
 // Czas z nawigacji gry przychodzi jako data, w której godziny i minuty oznaczają czas w grze.
 function gameMinutes(iso) {
@@ -53,7 +56,7 @@ function fmtMin(total) {
 }
 
 function fmtClock(date) {
-  return date.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" });
+  return date.toLocaleTimeString(I18N.lang() === "pl" ? "pl-PL" : "en-GB", { hour: "2-digit", minute: "2-digit" });
 }
 
 function showTimes(d, hasRoute) {
@@ -66,7 +69,7 @@ function showTimes(d, hasRoute) {
   const scale = d.game.timeScale > 0 ? d.game.timeScale : 1;
   const realMin = gm / scale;
   $("etaGame").textContent = fmtMin(gm);
-  $("etaReal").textContent = realMin < 1 ? "< 1 min" : fmtMin(realMin);
+  $("etaReal").textContent = realMin < 1 ? I18N.t("lessmin") : fmtMin(realMin);
   $("arrival").textContent = fmtClock(new Date(Date.now() + realMin * 60000));
 }
 
@@ -74,7 +77,7 @@ async function tick() {
   try {
     const res = await fetch(`${server}/api/ets2/telemetry`, { cache: "no-store" });
     const d = await res.json();
-    if (!d.game || !d.game.connected) { setStatus("Serwer działa. Uruchom ETS2 lub ATS i wjedź na trasę."); return; }
+    if (!d.game || !d.game.connected) { setStatus("nogame"); return; }
     setStatus("");
     const p = d.truck.placement;
     const pos = toMap(p.x, p.z, d.game.gameName);
@@ -99,9 +102,10 @@ async function tick() {
     $("dist").textContent = km > 0 ? `${km.toFixed(km < 10 ? 1 : 0)} km` : "–";
     showTimes(d, km > 0);
   } catch {
-    setStatus("Brak połączenia z serwerem telemetrii. Sprawdź, czy działa i czy adres w ustawieniach jest poprawny.");
+    setStatus("noserver");
   }
 }
+setStatus("connecting");
 setInterval(tick, CFG.pollMs);
 tick();
 

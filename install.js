@@ -1,7 +1,7 @@
 /*!
  * ETS2 / ATS Second Monitor Navigation: install button
  * Copyright (c) 2026 Meksiaz
- * Released under the MIT License (see LICENSE).
+ * All rights reserved (see LICENSE).
  */
 let deferredPrompt = null;
 const btn = document.getElementById("installBtn");
@@ -17,7 +17,7 @@ window.addEventListener("beforeinstallprompt", (e) => {
 });
 
 window.addEventListener("appinstalled", () => {
-  hint.textContent = "Zainstalowano. Znajdziesz aplikację w menu Start lub na ekranie głównym.";
+  hint.textContent = I18N.t("installed");
   deferredPrompt = null;
 });
 
@@ -25,16 +25,15 @@ btn.addEventListener("click", async () => {
   if (deferredPrompt) {
     deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
-    hint.textContent = outcome === "accepted" ? "Instaluję…" : "Instalację anulowano. Możesz spróbować ponownie.";
+    hint.textContent = outcome === "accepted" ? I18N.t("installing") : I18N.t("cancelled");
     deferredPrompt = null;
     return;
   }
-  const ua = navigator.userAgent;
-  if (/iPhone|iPad|iPod/.test(ua)) {
-    hint.textContent = "iPhone/iPad: naciśnij Udostępnij, potem Do ekranu początkowego.";
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    hint.textContent = I18N.t("ios");
   } else if (matchMedia("(display-mode: standalone)").matches) {
-    hint.textContent = "Aplikacja jest już zainstalowana.";
+    hint.textContent = I18N.t("already");
   } else {
-    hint.textContent = "Przeglądarka nie oferuje teraz instalacji. W Chrome lub Edge użyj ikony instalacji w pasku adresu albo menu, Zainstaluj aplikację. Firefox nie instaluje stron, użyj Otwórz bez instalacji.";
+    hint.textContent = I18N.t("noprompt");
   }
 });

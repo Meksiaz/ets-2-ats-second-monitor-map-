@@ -1,7 +1,7 @@
 {
   "name": "Nawigacja ETS2 / ATS",
   "short_name": "Nawigacja",
-  "description": "© 2026 Meksiaz. Licencja MIT. Nawigacja na drugim ekranie dla ETS2 i ATS.",
+  "description": "© 2026 Meksiaz. All rights reserved. Nawigacja na drugim ekranie dla ETS2 i ATS.",
   "start_url": "app.html",
   "scope": "./",
   "display": "standalone",

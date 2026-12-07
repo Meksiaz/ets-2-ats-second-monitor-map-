@@ -1,15 +1,16 @@
 <!doctype html>
 <!--
   ETS2 / ATS Second Monitor Navigation
-  Copyright (c) 2026 Meksiaz. All rights reserved except as granted by the MIT License (see LICENSE).
+  Copyright (c) 2026 Meksiaz. All rights reserved (see LICENSE).
 -->
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
 <meta name="author" content="Meksiaz">
-<meta name="copyright" content="© 2026 Meksiaz. Licencja MIT.">
-<title>Nawigacja ETS2 / ATS</title>
+<meta name="copyright" content="© 2026 Meksiaz. All rights reserved.">
+<title data-i18n="atitle">Nawigacja ETS2 / ATS</title>
 <meta name="theme-color" content="#1c2530">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
@@ -17,93 +18,43 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="appview">
+<body class="appview" translate="no">
 <div id="map"></div>
+<div class="langs" role="group" aria-label="Język / Language"><button type="button" data-lang="pl" aria-pressed="true">PL</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
 
 <aside class="panel" aria-live="polite">
   <div class="speed"><span id="speed">0</span><small>km/h</small></div>
-  <div class="limit" id="limitBox" title="Limit prędkości"><span id="limit">–</span></div>
+  <div class="limit" id="limitBox" title="Limit prędkości" data-i18n-title="limitTitle"><span id="limit">–</span></div>
   <dl>
-    <div><dt>Do celu</dt><dd id="dist">–</dd></div>
-    <div><dt>Czas w grze</dt><dd id="etaGame">–</dd></div>
-    <div><dt>Czas prawdziwy</dt><dd id="etaReal">–</dd></div>
-    <div><dt>Przyjazd</dt><dd id="arrival">–</dd></div>
+    <div><dt data-i18n="dist">Do celu</dt><dd id="dist">–</dd></div>
+    <div><dt data-i18n="etaGame">Czas w grze</dt><dd id="etaGame">–</dd></div>
+    <div><dt data-i18n="etaReal">Czas prawdziwy</dt><dd id="etaReal">–</dd></div>
+    <div><dt data-i18n="arrival">Przyjazd</dt><dd id="arrival">–</dd></div>
   </dl>
 </aside>
 
-<div id="status" class="status">Łączenie z serwerem telemetrii…</div>
+<div id="status" class="status">…</div>
 
-<p class="copy">© 2026 Meksiaz · <a href="index.html">Strona projektu</a> · Licencja MIT</p>
+<p class="copy" data-i18n="copy">© 2026 Meksiaz · <a href="index.html">Strona projektu</a> · Wszelkie prawa zastrzeżone</p>
 
-<button id="gear" class="gear" type="button" aria-label="Ustawienia">⚙</button>
+<button id="gear" class="gear" type="button" aria-label="Ustawienia" data-i18n-aria-label="gearLbl">⚙</button>
 <dialog id="settings">
   <form method="dialog">
-    <h2>Ustawienia</h2>
-    <label>Adres serwera telemetrii
+    <h2 data-i18n="setH">Ustawienia</h2>
+    <label><span data-i18n="serverLbl">Adres serwera telemetrii</span>
       <input id="serverInput" type="text" placeholder="http://localhost:25555">
     </label>
-    <label class="row"><input id="followInput" type="checkbox" checked> Mapa podąża za ciężarówką</label>
+    <label class="row"><input id="followInput" type="checkbox" checked> <span data-i18n="followLbl">Mapa podąża za ciężarówką</span></label>
     <div class="actions">
-      <button class="btn" value="cancel">Anuluj</button>
-      <button class="btn primary" id="saveBtn" value="ok">Zapisz</button>
-      <button class="btn admin-button" id="openAdminBtn" type="button">Logowanie administratora</button>
+      <button class="btn" value="cancel" data-i18n="cancel">Anuluj</button>
+      <button class="btn primary" id="saveBtn" value="ok" data-i18n="save">Zapisz</button>
     </div>
   </form>
 </dialog>
-
-<dialog id="adminLoginDialog">
-  <form id="adminLoginForm">
-    <h2>Logowanie administratora</h2>
-    <label>Login administratora
-      <input id="adminLogin" type="text" autocomplete="username" required maxlength="128">
-    </label>
-    <label>Hasło
-      <input id="adminPassword" type="password" autocomplete="current-password" required maxlength="1024">
-    </label>
-    <p id="adminLoginHint" class="hint" role="status">Użyj danych skonfigurowanych w Cloudflare Pages.</p>
-    <div class="actions">
-      <button class="btn" id="closeAdminLogin" type="button">Anuluj</button>
-      <button class="btn primary" id="adminLoginSubmit" type="submit">Zaloguj</button>
-    </div>
-  </form>
-</dialog>
-
-<aside id="adminPanel" class="admin-panel" hidden aria-label="Panel administratora">
-  <header class="admin-header">
-    <h2>Panel administratora</h2>
-    <button id="closeAdminPanel" class="admin-close" type="button" aria-label="Zamknij">×</button>
-  </header>
-  <div class="admin-content">
-    <section>
-      <h3>Stan aplikacji</h3>
-      <dl class="admin-stats">
-        <div><dt>Telemetria</dt><dd id="adminTelemetryStatus">Nie sprawdzono</dd></div>
-        <div><dt>Pozycja gry</dt><dd id="adminPosition">—</dd></div>
-        <div><dt>Zoom mapy</dt><dd id="adminZoom">—</dd></div>
-        <div><dt>Kafelki</dt><dd id="adminTileStatus">—</dd></div>
-      </dl>
-    </section>
-    <section>
-      <h3>Narzędzia diagnostyczne</h3>
-      <div class="admin-actions">
-        <button id="checkTelemetryBtn" type="button">Sprawdź telemetrię</button>
-        <button id="checkTilesBtn" type="button">Sprawdź kafelki</button>
-        <button id="refreshDiagnosticsBtn" type="button">Odśwież stan</button>
-        <button id="downloadDiagnosticsBtn" type="button">Pobierz raport</button>
-        <button id="clearAdminLogBtn" type="button">Wyczyść log</button>
-        <button id="logoutAdminBtn" type="button">Wyloguj</button>
-      </div>
-    </section>
-    <section>
-      <h3>Log aplikacji</h3>
-      <pre id="adminLog" class="admin-log" aria-live="polite"></pre>
-    </section>
-  </div>
-</aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script src="i18n.js"></script>
 <script src="config.js"></script>
 <script src="app.js"></script>
-<script src="admin.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /*!
  * ETS2 / ATS Second Monitor Navigation: styles
  * Copyright (c) 2026 Meksiaz
- * Released under the MIT License (see LICENSE).
+ * All rights reserved (see LICENSE).
  */
 :root{
   --asphalt:#1c2530; --asphalt-2:#26323f; --paint:#f2c230; --chalk:#eef1f4; --muted:#9aa7b4; --alert:#ff5a4d;
@@ -61,3 +61,8 @@ dialog input[type=text]{width:100%;margin-top:.3rem;padding:.6rem;border-radius:
 dialog .row{display:flex;gap:.6rem;align-items:center}
 @media (max-width:600px){.speed span{font-size:3rem}.panel{gap:.6rem;padding:.5rem .7rem}.copy{font-size:.7rem}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Przełącznik języka PL / EN */
+.langs{position:fixed;top:12px;right:12px;z-index:700;display:flex;border:2px solid var(--muted);border-radius:6px;overflow:hidden;background:var(--asphalt-2)}
+.langs button{font:600 .95rem var(--head);letter-spacing:.04em;color:var(--chalk);background:transparent;border:0;padding:.35rem .75rem;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--paint);color:var(--asphalt)}
