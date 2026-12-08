@@ -52,8 +52,11 @@ dt{color:var(--muted);min-width:6.5rem}dd{margin:0;font:700 1.6rem var(--head)}
 .copy{position:fixed;left:12px;bottom:12px;z-index:550;margin:0;font-size:.8rem;color:var(--muted);
   background:rgba(28,37,48,.85);border-radius:6px;padding:.2rem .5rem}
 .copy a{color:var(--muted)}
-.gear{position:fixed;right:12px;bottom:12px;z-index:600;width:3rem;height:3rem;border-radius:50%;
+.utility-buttons{position:fixed;right:12px;bottom:12px;z-index:600;display:flex;gap:.5rem}
+.utility-buttons .gear{position:static;width:3rem;height:3rem;border-radius:50%;
   background:var(--asphalt-2);color:var(--chalk);border:2px solid var(--muted);font-size:1.4rem;cursor:pointer}
+.utility-buttons .admin-access{width:auto;min-width:4.6rem;border-radius:999px;padding:0 .8rem;
+  font-family:var(--head);font-size:1rem;font-weight:700;border-color:var(--paint);color:var(--paint)}
 dialog{background:var(--asphalt);color:var(--chalk);border:2px solid var(--muted);border-radius:10px;padding:1.4rem;width:min(26rem,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog label{display:block;margin:.8rem 0}
@@ -66,3 +69,4 @@ dialog .row{display:flex;gap:.6rem;align-items:center}
 .langs{position:fixed;top:12px;right:12px;z-index:700;display:flex;border:2px solid var(--muted);border-radius:6px;overflow:hidden;background:var(--asphalt-2)}
 .langs button{font:600 .95rem var(--head);letter-spacing:.04em;color:var(--chalk);background:transparent;border:0;padding:.35rem .75rem;cursor:pointer}
 .langs button[aria-pressed="true"]{background:var(--paint);color:var(--asphalt)}
+
