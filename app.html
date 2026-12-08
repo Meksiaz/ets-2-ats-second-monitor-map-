@@ -37,7 +37,10 @@
 
 <p class="copy" data-i18n="copy">© 2026 Meksiaz · <a href="index.html">Strona projektu</a> · Wszelkie prawa zastrzeżone</p>
 
-<button id="gear" class="gear" type="button" aria-label="Ustawienia" data-i18n-aria-label="gearLbl">⚙</button>
+<div class="utility-buttons">
+  <button id="adminBtn" class="gear admin-access" type="button" aria-label="Administrator">Admin</button>
+  <button id="gear" class="gear" type="button" aria-label="Ustawienia" data-i18n-aria-label="gearLbl">⚙</button>
+</div>
 <dialog id="settings">
   <form method="dialog">
     <h2 data-i18n="setH">Ustawienia</h2>
@@ -48,6 +51,16 @@
     <div class="actions">
       <button class="btn" value="cancel" data-i18n="cancel">Anuluj</button>
       <button class="btn primary" id="saveBtn" value="ok" data-i18n="save">Zapisz</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="adminComingSoon">
+  <form method="dialog">
+    <h2>Administrator</h2>
+    <p>Coming soon</p>
+    <div class="actions">
+      <button class="btn primary" value="close">Zamknij</button>
     </div>
   </form>
 </dialog>

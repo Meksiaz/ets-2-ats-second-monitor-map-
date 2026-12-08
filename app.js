@@ -65,7 +65,6 @@ function showTimes(d, hasRoute) {
     $("etaGame").textContent = $("etaReal").textContent = $("arrival").textContent = "–";
     return;
   }
-  // timeScale: ile razy czas w grze płynie szybciej niż prawdziwy (zwykle 19)
   const scale = d.game.timeScale > 0 ? d.game.timeScale : 1;
   const realMin = gm / scale;
   $("etaGame").textContent = fmtMin(gm);
@@ -119,4 +118,11 @@ $("saveBtn").addEventListener("click", () => {
   store.set("server", server); store.set("follow", follow ? "1" : "0");
 });
 
+const adminComingSoon = $("adminComingSoon");
+$("adminBtn").addEventListener("click", () => {
+  if (typeof adminComingSoon.showModal === "function") adminComingSoon.showModal();
+  else adminComingSoon.setAttribute("open", "");
+});
+
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
